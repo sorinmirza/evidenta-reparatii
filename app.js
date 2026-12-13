@@ -1,4 +1,4 @@
-// CONFIGURARE GOOGLE (Trebuie completat ulterior)
+// CONFIGURARE GOOGLE (trebuie completat ulterior)
 const CONFIG = {
     clientId: '799389497970-7m3n6o7n3ql8r78eok7tac68b1tb22vk.apps.googleusercontent.com',
     scope: 'https://www.googleapis.com/auth/spreadsheets',
