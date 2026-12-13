@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidența Reparațiilor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c3e50">
+    <!-- Scripturile pentru conectarea la Google Sheets -->
+    <script src="https://apis.google.com/js/api.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Evidența Reparațiilor</h1>
+        <div class="nav-buttons">
+            <button id="btn-view" class="active">Vizualizare</button>
+            <button id="btn-add">Introducere Date</button>
+        </div>
+    </nav>
+
+    <main id="app">
+        <!-- Secțiunea de Vizualizare -->
+        <section id="view-section">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Caută după model, client sau simptome...">
+            </div>
+            <div class="table-container">
+                <table id="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nr. fișă</th>
+                            <th>Model</th>
+                            <th>Simptome</th>
+                            <th>Reparație</th>
+                            <th>Venit</th>
+                            <th>Data Intr.</th>
+                            <th>Client</th>
+                            <th>Stadiu</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Secțiunea de Introducere -->
+        <section id="add-section" style="display: none;">
+            <form id="entry-form">
+                <h2>Introducere Reparație Noue</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Model</label>
+                        <input type="text" name="model" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Simptome și Diagnostic</label>
+                        <textarea name="symptoms" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Reparație efectuată</label>
+                        <textarea name="repair_action" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Venit încasat (€)</label>
+                        <input type="number" step="0.01" name="income">
+                    </div>
+                    <div class="form-group">
+                        <label>Nume Client</label>
+                        <input type="text" name="client_name">
+                    </div>
+                    <div class="form-group">
+                        <label>Stadiu</label>
+                        <select name="status" id="status-select"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Forma de plată</label>
+                        <select name="payment_method" id="payment-select"></select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Salvează în Registru</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="loading-overlay" class="hidden">
+        <div class="spinner"></div>
+        <p>Se încarcă date...</p>
+    </div>
+
+    <script src="app.js" type="module"></script>
+</body>
+</html>
